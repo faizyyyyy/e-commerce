@@ -3,7 +3,10 @@ package com.faiz.ecommerce_backend.controller;
 import com.faiz.ecommerce_backend.entity.Product;
 import com.faiz.ecommerce_backend.repository.ProductRepository;
 import com.faiz.ecommerce_backend.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+import com.faiz.ecommerce_backend.dto.ProductRequest;
+import com.faiz.ecommerce_backend.dto.ProductResponse;
 
 import java.util.List;
 
@@ -20,23 +23,24 @@ public class ProductController {
     }
 
     @PostMapping
-    public Product createProduct(@RequestBody Product product){
-        return productService.createProduct(product);
+    public ProductResponse createProduct(@Valid @RequestBody ProductRequest request){
+        return productService.createProduct(request);
     }
 
     @GetMapping
-    public List<Product> getAllProducts(){
+    public List<ProductResponse> getAllProducts(){
         return productService.getAllProducts();
     }
 
     @GetMapping("/{id}")
-    public Product getProductById(@PathVariable Long id){
+    public ProductResponse getProductById(@PathVariable Long id){
+
         return productService.getProductById(id);
     }
 
     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable Long id,@RequestBody Product product){
-        return productService.updateProduct(id, product);
+    public ProductResponse updateProduct(@PathVariable Long id,@RequestBody ProductRequest request){
+        return productService.updateProduct(id,request);
     }
 
     @DeleteMapping("/{id}")
